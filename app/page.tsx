@@ -1,35 +1,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import SiteNavigation from "../components/site-navigation";
 
 export default function Home() {
   return (
     <>
+      <SiteNavigation home />
+
       <main className="hero">
-        <nav className="navbar">
-          <Link href="/" className="logo">
-            <Image
-              src="/pdglogo3.png"
-              alt="Paintedog logo"
-              width={120}
-              height={50}
-              priority
-            />
-          </Link>
-
-          <div className="nav-links">
-            <Link href="/">Home</Link>
-            <Link href="#about">About</Link>
-            <Link href="#location">Location</Link>
-          </div>
-
-          <div className="nav-actions">
-            <Link href="/signup" className="donate-button">
-              Sign Up
-            </Link>
-          </div>
-        </nav>
-
         <section className="hero-content">
           <p className="eyebrow">PROTECTING THE </p>
 
@@ -43,7 +22,7 @@ export default function Home() {
             Africa.
           </p>
 
-          <Link href="#about" className="read-more">
+          <Link href="about/who-we-are" className="read-more">
             Read More <span>→</span>
           </Link>
         </section>
@@ -62,12 +41,7 @@ export default function Home() {
           <div className="about-line" />
 
           <p className="about-description">
-            Africa is home to some of the world&apos;s most extraordinary
-            wildlife and natural landscapes. From the vast savannas to the
-            diverse ecosystems, every species plays an important role in
-            maintaining the balance of nature. Painted Dogs is a platform
-            dedicated to exploring, understanding and appreciating the
-            incredible wildlife that surrounds us.
+           Painted Dog Conservation is a Zimbabwean non-profit organisation dedicated to protecting one of Africa's most endangered carnivores: the African painted dog (Lycaon pictus). Its work grew from research in Hwange National Park, where conservationists recognised the serious threats facing painted dogs, including snaring, road accidents and human-wildlife conflict. What began as a research initiative developed into a broader conservation effort focused on protecting these remarkable animals and their natural habitats.
           </p>
 
           <p className="about-secondary">
@@ -93,7 +67,8 @@ export default function Home() {
 
    
 
-    <h2>LIFE IN THE WILD</h2>
+    <h2>A WORLD WORTH
+    GETTING TO KNOW</h2>
 
     <p className="video-description">
       Discover the extraordinary lives of African
@@ -103,17 +78,13 @@ export default function Home() {
     </p>
 
     <div className="main-video">
-      <video
-        controls
-        poster="/thumb1.jpg"
-        preload="metadata"
-      >
-        <source
-          src="/vid.mp4"
-          type="video/mp4"
-        />
-        Your browser does not support video playback.
-      </video>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/TPqilPTfoHg"
+        title="African painted dog video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
     </div>
 
     <div className="video-thumbnails">
@@ -172,9 +143,7 @@ export default function Home() {
 
       <div className="donation-message">
 
-        <p className="donation-small-title">
-          YOUR SUPPORT MATTERS
-        </p>
+        
 
         <h3>
           Every contribution
@@ -207,6 +176,72 @@ export default function Home() {
   </div>
 
 </section>
+
+{/* FOOTER */}
+
+<footer className="site-footer" id="footer">
+
+  <div className="footer-column footer-brand">
+    <Link href="/" className="footer-logo">
+      <Image
+        src="/pdglogo3.png"
+        alt="Painted Dog Conservation"
+        width={130}
+        height={55}
+      />
+    </Link>
+    <p>Protecting painted dogs and the wild places they call home.</p>
+  </div>
+
+  <div className="footer-column footer-navigation">
+
+    <h3>EXPLORE</h3>
+
+    <div className="footer-links">
+      <Link href="/">Home</Link>
+      <a href="#about">About Us</a>
+      <a href="#video">Wildlife Videos</a>
+      <a href="#donate">Donations</a>
+    </div>
+
+    <p className="footer-copyright">
+      © 2026 Painted Dog Conservation. All rights reserved.
+    </p>
+
+  </div>
+
+  <div className="footer-column footer-social">
+
+    <h3>FOLLOW US</h3>
+
+    <div className="social-icons">
+
+      <a href="https://www.facebook.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Facebook">f</a>
+
+      <a href="https://www.instagram.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram">◎</a>
+
+      <a href="https://www.youtube.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="YouTube">▶</a>
+
+      <a href="https://www.tiktok.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="TikTok">♪</a>
+
+    </div>
+
+  </div>
+
+</footer>
+
 
 
     </>
