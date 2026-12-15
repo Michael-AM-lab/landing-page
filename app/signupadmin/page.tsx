@@ -2,12 +2,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
-    type: "success" | "error";
+    type: "error";
     message: string;
   } | null>(null);
 
@@ -37,7 +39,7 @@ export default function SignupPage() {
       }
 
       form.reset();
-      setFeedback({ type: "success", message: result.message });
+      router.replace("/");
     } catch {
       setFeedback({
         type: "error",
